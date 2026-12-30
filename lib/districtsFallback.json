@@ -1,0 +1,2218 @@
+{
+  "success": true,
+  "lang": "en",
+  "districts": [
+    {
+      "id": 1,
+      "name": "Ahmedabad",
+      "nameEn": "Ahmedabad",
+      "talukas": [
+        {
+          "id": 269,
+          "districtId": 1,
+          "type": "municipal_corporation",
+          "name": "Ahmedabad City (Corporation)",
+          "nameEn": "Ahmedabad City (Corporation)"
+        },
+        {
+          "id": 270,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Bavla",
+          "nameEn": "Bavla"
+        },
+        {
+          "id": 271,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Daskroi",
+          "nameEn": "Daskroi"
+        },
+        {
+          "id": 272,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Detroj-Rampura",
+          "nameEn": "Detroj-Rampura"
+        },
+        {
+          "id": 273,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Dhandhuka",
+          "nameEn": "Dhandhuka"
+        },
+        {
+          "id": 274,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Dholera",
+          "nameEn": "Dholera"
+        },
+        {
+          "id": 275,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Dholka",
+          "nameEn": "Dholka"
+        },
+        {
+          "id": 276,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Mandal",
+          "nameEn": "Mandal"
+        },
+        {
+          "id": 277,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Sanand",
+          "nameEn": "Sanand"
+        },
+        {
+          "id": 278,
+          "districtId": 1,
+          "type": "taluka",
+          "name": "Viramgam",
+          "nameEn": "Viramgam"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Amreli",
+      "nameEn": "Amreli",
+      "talukas": [
+        {
+          "id": 279,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Amreli",
+          "nameEn": "Amreli"
+        },
+        {
+          "id": 280,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Babra",
+          "nameEn": "Babra"
+        },
+        {
+          "id": 281,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Bagasara",
+          "nameEn": "Bagasara"
+        },
+        {
+          "id": 282,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Dhari",
+          "nameEn": "Dhari"
+        },
+        {
+          "id": 283,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Jafrabad",
+          "nameEn": "Jafrabad"
+        },
+        {
+          "id": 284,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Khambha",
+          "nameEn": "Khambha"
+        },
+        {
+          "id": 285,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Kunkavav Vadia",
+          "nameEn": "Kunkavav Vadia"
+        },
+        {
+          "id": 286,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Lathi",
+          "nameEn": "Lathi"
+        },
+        {
+          "id": 287,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Lilia",
+          "nameEn": "Lilia"
+        },
+        {
+          "id": 288,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Rajula",
+          "nameEn": "Rajula"
+        },
+        {
+          "id": 289,
+          "districtId": 2,
+          "type": "taluka",
+          "name": "Savarkundla",
+          "nameEn": "Savarkundla"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Anand",
+      "nameEn": "Anand",
+      "talukas": [
+        {
+          "id": 538,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Anand",
+          "nameEn": "Anand"
+        },
+        {
+          "id": 290,
+          "districtId": 3,
+          "type": "municipal_corporation",
+          "name": "Anand (Corporation)",
+          "nameEn": "Anand (Corporation)"
+        },
+        {
+          "id": 291,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Anklav",
+          "nameEn": "Anklav"
+        },
+        {
+          "id": 292,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Borsad",
+          "nameEn": "Borsad"
+        },
+        {
+          "id": 293,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Khambhat",
+          "nameEn": "Khambhat"
+        },
+        {
+          "id": 294,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Petlad",
+          "nameEn": "Petlad"
+        },
+        {
+          "id": 295,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Sojitra",
+          "nameEn": "Sojitra"
+        },
+        {
+          "id": 296,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Tarapur",
+          "nameEn": "Tarapur"
+        },
+        {
+          "id": 297,
+          "districtId": 3,
+          "type": "taluka",
+          "name": "Umreth",
+          "nameEn": "Umreth"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Aravalli",
+      "nameEn": "Aravalli",
+      "talukas": [
+        {
+          "id": 298,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Bayad",
+          "nameEn": "Bayad"
+        },
+        {
+          "id": 299,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Bhiloda",
+          "nameEn": "Bhiloda"
+        },
+        {
+          "id": 300,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Dhansura",
+          "nameEn": "Dhansura"
+        },
+        {
+          "id": 301,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Malpur",
+          "nameEn": "Malpur"
+        },
+        {
+          "id": 302,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Meghraj",
+          "nameEn": "Meghraj"
+        },
+        {
+          "id": 303,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Modasa",
+          "nameEn": "Modasa"
+        },
+        {
+          "id": 304,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Sathamba",
+          "nameEn": "Sathamba"
+        },
+        {
+          "id": 305,
+          "districtId": 4,
+          "type": "taluka",
+          "name": "Shamlaji",
+          "nameEn": "Shamlaji"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Banaskantha",
+      "nameEn": "Banaskantha",
+      "talukas": [
+        {
+          "id": 306,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Amirgadh",
+          "nameEn": "Amirgadh"
+        },
+        {
+          "id": 309,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Danta",
+          "nameEn": "Danta"
+        },
+        {
+          "id": 310,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Dantiwada",
+          "nameEn": "Dantiwada"
+        },
+        {
+          "id": 308,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Deesa",
+          "nameEn": "Deesa"
+        },
+        {
+          "id": 307,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Dhanera",
+          "nameEn": "Dhanera"
+        },
+        {
+          "id": 314,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Hadad",
+          "nameEn": "Hadad"
+        },
+        {
+          "id": 313,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Kankrej (Shihori)",
+          "nameEn": "Kankrej (Shihori)"
+        },
+        {
+          "id": 315,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Ogad(Thara)",
+          "nameEn": "Ogad(Thara)"
+        },
+        {
+          "id": 311,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Palanpur",
+          "nameEn": "Palanpur"
+        },
+        {
+          "id": 312,
+          "districtId": 5,
+          "type": "taluka",
+          "name": "Vadgam",
+          "nameEn": "Vadgam"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Bharuch",
+      "nameEn": "Bharuch",
+      "talukas": [
+        {
+          "id": 316,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Amod",
+          "nameEn": "Amod"
+        },
+        {
+          "id": 317,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Ankleshwar",
+          "nameEn": "Ankleshwar"
+        },
+        {
+          "id": 318,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Bharuch",
+          "nameEn": "Bharuch"
+        },
+        {
+          "id": 319,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Hansot",
+          "nameEn": "Hansot"
+        },
+        {
+          "id": 320,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Jambusar",
+          "nameEn": "Jambusar"
+        },
+        {
+          "id": 321,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Jhagadia",
+          "nameEn": "Jhagadia"
+        },
+        {
+          "id": 322,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Netrang",
+          "nameEn": "Netrang"
+        },
+        {
+          "id": 323,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Vagra",
+          "nameEn": "Vagra"
+        },
+        {
+          "id": 324,
+          "districtId": 6,
+          "type": "taluka",
+          "name": "Valia",
+          "nameEn": "Valia"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Bhavnagar",
+      "nameEn": "Bhavnagar",
+      "talukas": [
+        {
+          "id": 539,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Bhavnagar",
+          "nameEn": "Bhavnagar"
+        },
+        {
+          "id": 325,
+          "districtId": 7,
+          "type": "municipal_corporation",
+          "name": "Bhavnagar (Corporation)",
+          "nameEn": "Bhavnagar (Corporation)"
+        },
+        {
+          "id": 326,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Gariadhar",
+          "nameEn": "Gariadhar"
+        },
+        {
+          "id": 327,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Ghogha",
+          "nameEn": "Ghogha"
+        },
+        {
+          "id": 328,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Jesar",
+          "nameEn": "Jesar"
+        },
+        {
+          "id": 329,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Mahuva",
+          "nameEn": "Mahuva"
+        },
+        {
+          "id": 330,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Palitana",
+          "nameEn": "Palitana"
+        },
+        {
+          "id": 331,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Sihor",
+          "nameEn": "Sihor"
+        },
+        {
+          "id": 332,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Talaja",
+          "nameEn": "Talaja"
+        },
+        {
+          "id": 333,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Umrala",
+          "nameEn": "Umrala"
+        },
+        {
+          "id": 334,
+          "districtId": 7,
+          "type": "taluka",
+          "name": "Vallabhipur",
+          "nameEn": "Vallabhipur"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Botad",
+      "nameEn": "Botad",
+      "talukas": [
+        {
+          "id": 335,
+          "districtId": 8,
+          "type": "taluka",
+          "name": "Barwala",
+          "nameEn": "Barwala"
+        },
+        {
+          "id": 336,
+          "districtId": 8,
+          "type": "taluka",
+          "name": "Botad",
+          "nameEn": "Botad"
+        },
+        {
+          "id": 337,
+          "districtId": 8,
+          "type": "taluka",
+          "name": "Gadhada",
+          "nameEn": "Gadhada"
+        },
+        {
+          "id": 338,
+          "districtId": 8,
+          "type": "taluka",
+          "name": "Ranpur",
+          "nameEn": "Ranpur"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Chhota Udepur",
+      "nameEn": "Chhota Udepur",
+      "talukas": [
+        {
+          "id": 339,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Bodeli",
+          "nameEn": "Bodeli"
+        },
+        {
+          "id": 340,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Chhota Udepur",
+          "nameEn": "Chhota Udepur"
+        },
+        {
+          "id": 341,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Jetpur Pavi",
+          "nameEn": "Jetpur Pavi"
+        },
+        {
+          "id": 342,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Kadwal",
+          "nameEn": "Kadwal"
+        },
+        {
+          "id": 343,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Kavant",
+          "nameEn": "Kavant"
+        },
+        {
+          "id": 344,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Nasvadi",
+          "nameEn": "Nasvadi"
+        },
+        {
+          "id": 345,
+          "districtId": 9,
+          "type": "taluka",
+          "name": "Sankheda",
+          "nameEn": "Sankheda"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Dahod",
+      "nameEn": "Dahod",
+      "talukas": [
+        {
+          "id": 346,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Dahod",
+          "nameEn": "Dahod"
+        },
+        {
+          "id": 347,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Devgadh Baria",
+          "nameEn": "Devgadh Baria"
+        },
+        {
+          "id": 348,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Dhanpur",
+          "nameEn": "Dhanpur"
+        },
+        {
+          "id": 349,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Fatepura",
+          "nameEn": "Fatepura"
+        },
+        {
+          "id": 350,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Garbada",
+          "nameEn": "Garbada"
+        },
+        {
+          "id": 351,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Govind Guru Limdi",
+          "nameEn": "Govind Guru Limdi"
+        },
+        {
+          "id": 352,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Jhalod",
+          "nameEn": "Jhalod"
+        },
+        {
+          "id": 353,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Limkheda",
+          "nameEn": "Limkheda"
+        },
+        {
+          "id": 354,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Sanjeli",
+          "nameEn": "Sanjeli"
+        },
+        {
+          "id": 355,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Singvad",
+          "nameEn": "Singvad"
+        },
+        {
+          "id": 356,
+          "districtId": 10,
+          "type": "taluka",
+          "name": "Sukhsar",
+          "nameEn": "Sukhsar"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Dang",
+      "nameEn": "Dang",
+      "talukas": [
+        {
+          "id": 357,
+          "districtId": 11,
+          "type": "taluka",
+          "name": "Ahwa",
+          "nameEn": "Ahwa"
+        },
+        {
+          "id": 358,
+          "districtId": 11,
+          "type": "taluka",
+          "name": "Subir",
+          "nameEn": "Subir"
+        },
+        {
+          "id": 359,
+          "districtId": 11,
+          "type": "taluka",
+          "name": "Waghai",
+          "nameEn": "Waghai"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Devbhoomi Dwarka",
+      "nameEn": "Devbhoomi Dwarka",
+      "talukas": [
+        {
+          "id": 360,
+          "districtId": 12,
+          "type": "taluka",
+          "name": "Bhanvad",
+          "nameEn": "Bhanvad"
+        },
+        {
+          "id": 361,
+          "districtId": 12,
+          "type": "taluka",
+          "name": "Kalyanpur",
+          "nameEn": "Kalyanpur"
+        },
+        {
+          "id": 362,
+          "districtId": 12,
+          "type": "taluka",
+          "name": "Khambhalia",
+          "nameEn": "Khambhalia"
+        },
+        {
+          "id": 363,
+          "districtId": 12,
+          "type": "taluka",
+          "name": "Okhamandal",
+          "nameEn": "Okhamandal"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Gandhinagar",
+      "nameEn": "Gandhinagar",
+      "talukas": [
+        {
+          "id": 364,
+          "districtId": 13,
+          "type": "taluka",
+          "name": "Dehgam",
+          "nameEn": "Dehgam"
+        },
+        {
+          "id": 540,
+          "districtId": 13,
+          "type": "taluka",
+          "name": "Gandhinagar",
+          "nameEn": "Gandhinagar"
+        },
+        {
+          "id": 365,
+          "districtId": 13,
+          "type": "municipal_corporation",
+          "name": "Gandhinagar (Corporation)",
+          "nameEn": "Gandhinagar (Corporation)"
+        },
+        {
+          "id": 366,
+          "districtId": 13,
+          "type": "taluka",
+          "name": "Kalol",
+          "nameEn": "Kalol"
+        },
+        {
+          "id": 367,
+          "districtId": 13,
+          "type": "taluka",
+          "name": "Mansa",
+          "nameEn": "Mansa"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Gir Somnath",
+      "nameEn": "Gir Somnath",
+      "talukas": [
+        {
+          "id": 368,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Gir Gadhada",
+          "nameEn": "Gir Gadhada"
+        },
+        {
+          "id": 369,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Kodinar",
+          "nameEn": "Kodinar"
+        },
+        {
+          "id": 370,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Sutrapada",
+          "nameEn": "Sutrapada"
+        },
+        {
+          "id": 371,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Talala",
+          "nameEn": "Talala"
+        },
+        {
+          "id": 372,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Una",
+          "nameEn": "Una"
+        },
+        {
+          "id": 373,
+          "districtId": 14,
+          "type": "taluka",
+          "name": "Veraval",
+          "nameEn": "Veraval"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Jamnagar",
+      "nameEn": "Jamnagar",
+      "talukas": [
+        {
+          "id": 375,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Dhrol",
+          "nameEn": "Dhrol"
+        },
+        {
+          "id": 376,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Jamjodhpur",
+          "nameEn": "Jamjodhpur"
+        },
+        {
+          "id": 541,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Jamnagar",
+          "nameEn": "Jamnagar"
+        },
+        {
+          "id": 374,
+          "districtId": 15,
+          "type": "municipal_corporation",
+          "name": "Jamnagar (Corporation)",
+          "nameEn": "Jamnagar (Corporation)"
+        },
+        {
+          "id": 377,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Jodiya",
+          "nameEn": "Jodiya"
+        },
+        {
+          "id": 378,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Kalavad",
+          "nameEn": "Kalavad"
+        },
+        {
+          "id": 379,
+          "districtId": 15,
+          "type": "taluka",
+          "name": "Lalpur",
+          "nameEn": "Lalpur"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Junagadh",
+      "nameEn": "Junagadh",
+      "talukas": [
+        {
+          "id": 380,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Bhesan",
+          "nameEn": "Bhesan"
+        },
+        {
+          "id": 381,
+          "districtId": 16,
+          "type": "municipal_corporation",
+          "name": "Junagadh City (Corporation)",
+          "nameEn": "Junagadh City (Corporation)"
+        },
+        {
+          "id": 382,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Junagadh Rural",
+          "nameEn": "Junagadh Rural"
+        },
+        {
+          "id": 383,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Keshod",
+          "nameEn": "Keshod"
+        },
+        {
+          "id": 384,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Malia Hatina",
+          "nameEn": "Malia Hatina"
+        },
+        {
+          "id": 385,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Manavadar",
+          "nameEn": "Manavadar"
+        },
+        {
+          "id": 386,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Mangrol",
+          "nameEn": "Mangrol"
+        },
+        {
+          "id": 387,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Mendarda",
+          "nameEn": "Mendarda"
+        },
+        {
+          "id": 388,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Vanthali",
+          "nameEn": "Vanthali"
+        },
+        {
+          "id": 389,
+          "districtId": 16,
+          "type": "taluka",
+          "name": "Visavadar",
+          "nameEn": "Visavadar"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Kheda",
+      "nameEn": "Kheda",
+      "talukas": [
+        {
+          "id": 400,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Fagvel",
+          "nameEn": "Fagvel"
+        },
+        {
+          "id": 401,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Galteshwar",
+          "nameEn": "Galteshwar"
+        },
+        {
+          "id": 402,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Kapadvanj",
+          "nameEn": "Kapadvanj"
+        },
+        {
+          "id": 403,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Kathlal",
+          "nameEn": "Kathlal"
+        },
+        {
+          "id": 404,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Kheda",
+          "nameEn": "Kheda"
+        },
+        {
+          "id": 405,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Mahudha",
+          "nameEn": "Mahudha"
+        },
+        {
+          "id": 406,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Matar",
+          "nameEn": "Matar"
+        },
+        {
+          "id": 407,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Mehmedabad",
+          "nameEn": "Mehmedabad"
+        },
+        {
+          "id": 543,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Nadiad",
+          "nameEn": "Nadiad"
+        },
+        {
+          "id": 408,
+          "districtId": 17,
+          "type": "municipal_corporation",
+          "name": "Nadiad (Corporation)",
+          "nameEn": "Nadiad (Corporation)"
+        },
+        {
+          "id": 409,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Thasra",
+          "nameEn": "Thasra"
+        },
+        {
+          "id": 410,
+          "districtId": 17,
+          "type": "taluka",
+          "name": "Vaso",
+          "nameEn": "Vaso"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Kutch",
+      "nameEn": "Kutch",
+      "talukas": [
+        {
+          "id": 390,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Abdasa",
+          "nameEn": "Abdasa"
+        },
+        {
+          "id": 391,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Anjar",
+          "nameEn": "Anjar"
+        },
+        {
+          "id": 392,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Bhachau",
+          "nameEn": "Bhachau"
+        },
+        {
+          "id": 393,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Bhuj",
+          "nameEn": "Bhuj"
+        },
+        {
+          "id": 542,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Gandhidham",
+          "nameEn": "Gandhidham"
+        },
+        {
+          "id": 394,
+          "districtId": 18,
+          "type": "municipal_corporation",
+          "name": "Gandhidham (Corporation)",
+          "nameEn": "Gandhidham (Corporation)"
+        },
+        {
+          "id": 395,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Lakhpat",
+          "nameEn": "Lakhpat"
+        },
+        {
+          "id": 396,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Mandvi",
+          "nameEn": "Mandvi"
+        },
+        {
+          "id": 397,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Mundra",
+          "nameEn": "Mundra"
+        },
+        {
+          "id": 398,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Nakhatrana",
+          "nameEn": "Nakhatrana"
+        },
+        {
+          "id": 399,
+          "districtId": 18,
+          "type": "taluka",
+          "name": "Rapar",
+          "nameEn": "Rapar"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Mahisagar",
+      "nameEn": "Mahisagar",
+      "talukas": [
+        {
+          "id": 411,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Balasinor",
+          "nameEn": "Balasinor"
+        },
+        {
+          "id": 412,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Godhar",
+          "nameEn": "Godhar"
+        },
+        {
+          "id": 413,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Kadana",
+          "nameEn": "Kadana"
+        },
+        {
+          "id": 414,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Khanpur",
+          "nameEn": "Khanpur"
+        },
+        {
+          "id": 415,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Kothamba",
+          "nameEn": "Kothamba"
+        },
+        {
+          "id": 416,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Lunawada",
+          "nameEn": "Lunawada"
+        },
+        {
+          "id": 417,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Santrampur",
+          "nameEn": "Santrampur"
+        },
+        {
+          "id": 418,
+          "districtId": 19,
+          "type": "taluka",
+          "name": "Virpur",
+          "nameEn": "Virpur"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Mehsana",
+      "nameEn": "Mehsana",
+      "talukas": [
+        {
+          "id": 419,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Becharaji",
+          "nameEn": "Becharaji"
+        },
+        {
+          "id": 420,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Jotana",
+          "nameEn": "Jotana"
+        },
+        {
+          "id": 421,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Kadi",
+          "nameEn": "Kadi"
+        },
+        {
+          "id": 422,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Kheralu",
+          "nameEn": "Kheralu"
+        },
+        {
+          "id": 544,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Mehsana",
+          "nameEn": "Mehsana"
+        },
+        {
+          "id": 423,
+          "districtId": 20,
+          "type": "municipal_corporation",
+          "name": "Mehsana (Corporation)",
+          "nameEn": "Mehsana (Corporation)"
+        },
+        {
+          "id": 424,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Satlasana",
+          "nameEn": "Satlasana"
+        },
+        {
+          "id": 425,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Unjha",
+          "nameEn": "Unjha"
+        },
+        {
+          "id": 426,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Vadnagar",
+          "nameEn": "Vadnagar"
+        },
+        {
+          "id": 427,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Vijapur",
+          "nameEn": "Vijapur"
+        },
+        {
+          "id": 428,
+          "districtId": 20,
+          "type": "taluka",
+          "name": "Visnagar",
+          "nameEn": "Visnagar"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Morbi",
+      "nameEn": "Morbi",
+      "talukas": [
+        {
+          "id": 429,
+          "districtId": 21,
+          "type": "taluka",
+          "name": "Halvad",
+          "nameEn": "Halvad"
+        },
+        {
+          "id": 430,
+          "districtId": 21,
+          "type": "taluka",
+          "name": "Maliya Miyana",
+          "nameEn": "Maliya Miyana"
+        },
+        {
+          "id": 545,
+          "districtId": 21,
+          "type": "taluka",
+          "name": "Morbi",
+          "nameEn": "Morbi"
+        },
+        {
+          "id": 431,
+          "districtId": 21,
+          "type": "municipal_corporation",
+          "name": "Morbi (Corporation)",
+          "nameEn": "Morbi (Corporation)"
+        },
+        {
+          "id": 432,
+          "districtId": 21,
+          "type": "taluka",
+          "name": "Tankara",
+          "nameEn": "Tankara"
+        },
+        {
+          "id": 433,
+          "districtId": 21,
+          "type": "taluka",
+          "name": "Wankaner",
+          "nameEn": "Wankaner"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Narmada",
+      "nameEn": "Narmada",
+      "talukas": [
+        {
+          "id": 434,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Chikda",
+          "nameEn": "Chikda"
+        },
+        {
+          "id": 435,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Dediapada",
+          "nameEn": "Dediapada"
+        },
+        {
+          "id": 436,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Garudeshwar",
+          "nameEn": "Garudeshwar"
+        },
+        {
+          "id": 437,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Nandod",
+          "nameEn": "Nandod"
+        },
+        {
+          "id": 438,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Sagbara",
+          "nameEn": "Sagbara"
+        },
+        {
+          "id": 439,
+          "districtId": 22,
+          "type": "taluka",
+          "name": "Tilakwada",
+          "nameEn": "Tilakwada"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Navsari",
+      "nameEn": "Navsari",
+      "talukas": [
+        {
+          "id": 440,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Chikhli",
+          "nameEn": "Chikhli"
+        },
+        {
+          "id": 441,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Gandevi",
+          "nameEn": "Gandevi"
+        },
+        {
+          "id": 442,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Jalalpore",
+          "nameEn": "Jalalpore"
+        },
+        {
+          "id": 443,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Khergam",
+          "nameEn": "Khergam"
+        },
+        {
+          "id": 546,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Navsari",
+          "nameEn": "Navsari"
+        },
+        {
+          "id": 444,
+          "districtId": 23,
+          "type": "municipal_corporation",
+          "name": "Navsari (Corporation)",
+          "nameEn": "Navsari (Corporation)"
+        },
+        {
+          "id": 445,
+          "districtId": 23,
+          "type": "taluka",
+          "name": "Vansda",
+          "nameEn": "Vansda"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Panchmahal",
+      "nameEn": "Panchmahal",
+      "talukas": [
+        {
+          "id": 446,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Ghoghamba",
+          "nameEn": "Ghoghamba"
+        },
+        {
+          "id": 447,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Godhra",
+          "nameEn": "Godhra"
+        },
+        {
+          "id": 448,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Halol",
+          "nameEn": "Halol"
+        },
+        {
+          "id": 449,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Jambughoda",
+          "nameEn": "Jambughoda"
+        },
+        {
+          "id": 450,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Kalol",
+          "nameEn": "Kalol"
+        },
+        {
+          "id": 451,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Morwa Hadaf",
+          "nameEn": "Morwa Hadaf"
+        },
+        {
+          "id": 452,
+          "districtId": 24,
+          "type": "taluka",
+          "name": "Shahera",
+          "nameEn": "Shahera"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Patan",
+      "nameEn": "Patan",
+      "talukas": [
+        {
+          "id": 453,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Chanasma",
+          "nameEn": "Chanasma"
+        },
+        {
+          "id": 454,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Harij",
+          "nameEn": "Harij"
+        },
+        {
+          "id": 455,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Patan",
+          "nameEn": "Patan"
+        },
+        {
+          "id": 456,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Radhanpur",
+          "nameEn": "Radhanpur"
+        },
+        {
+          "id": 457,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Sami",
+          "nameEn": "Sami"
+        },
+        {
+          "id": 458,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Sankheshwar",
+          "nameEn": "Sankheshwar"
+        },
+        {
+          "id": 459,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Santalpur",
+          "nameEn": "Santalpur"
+        },
+        {
+          "id": 460,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Saraswati",
+          "nameEn": "Saraswati"
+        },
+        {
+          "id": 461,
+          "districtId": 25,
+          "type": "taluka",
+          "name": "Sidhpur",
+          "nameEn": "Sidhpur"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Porbandar",
+      "nameEn": "Porbandar",
+      "talukas": [
+        {
+          "id": 463,
+          "districtId": 26,
+          "type": "taluka",
+          "name": "Kutiyana",
+          "nameEn": "Kutiyana"
+        },
+        {
+          "id": 547,
+          "districtId": 26,
+          "type": "taluka",
+          "name": "Porbandar",
+          "nameEn": "Porbandar"
+        },
+        {
+          "id": 462,
+          "districtId": 26,
+          "type": "municipal_corporation",
+          "name": "Porbandar (Corporation)",
+          "nameEn": "Porbandar (Corporation)"
+        },
+        {
+          "id": 464,
+          "districtId": 26,
+          "type": "taluka",
+          "name": "Ranavav",
+          "nameEn": "Ranavav"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Rajkot",
+      "nameEn": "Rajkot",
+      "talukas": [
+        {
+          "id": 465,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Dhoraji",
+          "nameEn": "Dhoraji"
+        },
+        {
+          "id": 466,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Gondal",
+          "nameEn": "Gondal"
+        },
+        {
+          "id": 467,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Jamkandorna",
+          "nameEn": "Jamkandorna"
+        },
+        {
+          "id": 468,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Jasdan",
+          "nameEn": "Jasdan"
+        },
+        {
+          "id": 469,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Jetpur",
+          "nameEn": "Jetpur"
+        },
+        {
+          "id": 470,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Kotda Sangani",
+          "nameEn": "Kotda Sangani"
+        },
+        {
+          "id": 471,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Lodhika",
+          "nameEn": "Lodhika"
+        },
+        {
+          "id": 472,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Paddhari",
+          "nameEn": "Paddhari"
+        },
+        {
+          "id": 548,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Rajkot",
+          "nameEn": "Rajkot"
+        },
+        {
+          "id": 473,
+          "districtId": 27,
+          "type": "municipal_corporation",
+          "name": "Rajkot (Corporation)",
+          "nameEn": "Rajkot (Corporation)"
+        },
+        {
+          "id": 474,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Upleta",
+          "nameEn": "Upleta"
+        },
+        {
+          "id": 475,
+          "districtId": 27,
+          "type": "taluka",
+          "name": "Vinchhiya",
+          "nameEn": "Vinchhiya"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Sabarkantha",
+      "nameEn": "Sabarkantha",
+      "talukas": [
+        {
+          "id": 476,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Himatnagar",
+          "nameEn": "Himatnagar"
+        },
+        {
+          "id": 477,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Idar",
+          "nameEn": "Idar"
+        },
+        {
+          "id": 478,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Khedbrahma",
+          "nameEn": "Khedbrahma"
+        },
+        {
+          "id": 479,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Poshina",
+          "nameEn": "Poshina"
+        },
+        {
+          "id": 480,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Prantij",
+          "nameEn": "Prantij"
+        },
+        {
+          "id": 481,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Talod",
+          "nameEn": "Talod"
+        },
+        {
+          "id": 482,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Vadali",
+          "nameEn": "Vadali"
+        },
+        {
+          "id": 483,
+          "districtId": 28,
+          "type": "taluka",
+          "name": "Vijaynagar",
+          "nameEn": "Vijaynagar"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Surat",
+      "nameEn": "Surat",
+      "talukas": [
+        {
+          "id": 484,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Ambika",
+          "nameEn": "Ambika"
+        },
+        {
+          "id": 485,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Areth",
+          "nameEn": "Areth"
+        },
+        {
+          "id": 486,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Bardoli",
+          "nameEn": "Bardoli"
+        },
+        {
+          "id": 487,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Choryasi",
+          "nameEn": "Choryasi"
+        },
+        {
+          "id": 488,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Kamrej",
+          "nameEn": "Kamrej"
+        },
+        {
+          "id": 489,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Mahuva",
+          "nameEn": "Mahuva"
+        },
+        {
+          "id": 490,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Mandvi",
+          "nameEn": "Mandvi"
+        },
+        {
+          "id": 491,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Mangrol",
+          "nameEn": "Mangrol"
+        },
+        {
+          "id": 492,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Olpad",
+          "nameEn": "Olpad"
+        },
+        {
+          "id": 493,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Palsana",
+          "nameEn": "Palsana"
+        },
+        {
+          "id": 494,
+          "districtId": 29,
+          "type": "municipal_corporation",
+          "name": "Surat City (Corporation)",
+          "nameEn": "Surat City (Corporation)"
+        },
+        {
+          "id": 495,
+          "districtId": 29,
+          "type": "taluka",
+          "name": "Umarpada",
+          "nameEn": "Umarpada"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Surendranagar",
+      "nameEn": "Surendranagar",
+      "talukas": [
+        {
+          "id": 497,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Chotila",
+          "nameEn": "Chotila"
+        },
+        {
+          "id": 498,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Chuda",
+          "nameEn": "Chuda"
+        },
+        {
+          "id": 499,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Dasada",
+          "nameEn": "Dasada"
+        },
+        {
+          "id": 500,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Dhrangadhra",
+          "nameEn": "Dhrangadhra"
+        },
+        {
+          "id": 501,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Lakhtar",
+          "nameEn": "Lakhtar"
+        },
+        {
+          "id": 502,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Limbdi",
+          "nameEn": "Limbdi"
+        },
+        {
+          "id": 503,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Muli",
+          "nameEn": "Muli"
+        },
+        {
+          "id": 504,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Sayla",
+          "nameEn": "Sayla"
+        },
+        {
+          "id": 496,
+          "districtId": 30,
+          "type": "municipal_corporation",
+          "name": "Surendranagar (Corporation)",
+          "nameEn": "Surendranagar (Corporation)"
+        },
+        {
+          "id": 505,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Thangadh",
+          "nameEn": "Thangadh"
+        },
+        {
+          "id": 506,
+          "districtId": 30,
+          "type": "taluka",
+          "name": "Wadhwan",
+          "nameEn": "Wadhwan"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Tapi",
+      "nameEn": "Tapi",
+      "talukas": [
+        {
+          "id": 507,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Dolvan",
+          "nameEn": "Dolvan"
+        },
+        {
+          "id": 508,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Kukarmunda",
+          "nameEn": "Kukarmunda"
+        },
+        {
+          "id": 509,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Nizar",
+          "nameEn": "Nizar"
+        },
+        {
+          "id": 510,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Songadh",
+          "nameEn": "Songadh"
+        },
+        {
+          "id": 511,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Uchchhal",
+          "nameEn": "Uchchhal"
+        },
+        {
+          "id": 512,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Ukai",
+          "nameEn": "Ukai"
+        },
+        {
+          "id": 513,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Valod",
+          "nameEn": "Valod"
+        },
+        {
+          "id": 514,
+          "districtId": 31,
+          "type": "taluka",
+          "name": "Vyara",
+          "nameEn": "Vyara"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Vadodara",
+      "nameEn": "Vadodara",
+      "talukas": [
+        {
+          "id": 515,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Dabhoi",
+          "nameEn": "Dabhoi"
+        },
+        {
+          "id": 516,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Desar",
+          "nameEn": "Desar"
+        },
+        {
+          "id": 517,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Karjan",
+          "nameEn": "Karjan"
+        },
+        {
+          "id": 518,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Padra",
+          "nameEn": "Padra"
+        },
+        {
+          "id": 519,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Savli",
+          "nameEn": "Savli"
+        },
+        {
+          "id": 520,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Sinor",
+          "nameEn": "Sinor"
+        },
+        {
+          "id": 549,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Vadodara",
+          "nameEn": "Vadodara"
+        },
+        {
+          "id": 521,
+          "districtId": 32,
+          "type": "municipal_corporation",
+          "name": "Vadodara (Corporation)",
+          "nameEn": "Vadodara (Corporation)"
+        },
+        {
+          "id": 522,
+          "districtId": 32,
+          "type": "taluka",
+          "name": "Waghodia",
+          "nameEn": "Waghodia"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Valsad",
+      "nameEn": "Valsad",
+      "talukas": [
+        {
+          "id": 523,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Dharampur",
+          "nameEn": "Dharampur"
+        },
+        {
+          "id": 524,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Kaprada",
+          "nameEn": "Kaprada"
+        },
+        {
+          "id": 525,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Nana Pondha",
+          "nameEn": "Nana Pondha"
+        },
+        {
+          "id": 526,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Pardi",
+          "nameEn": "Pardi"
+        },
+        {
+          "id": 527,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Umbergaon",
+          "nameEn": "Umbergaon"
+        },
+        {
+          "id": 528,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Valsad",
+          "nameEn": "Valsad"
+        },
+        {
+          "id": 550,
+          "districtId": 33,
+          "type": "taluka",
+          "name": "Vapi",
+          "nameEn": "Vapi"
+        },
+        {
+          "id": 529,
+          "districtId": 33,
+          "type": "municipal_corporation",
+          "name": "Vapi (Corporation)",
+          "nameEn": "Vapi (Corporation)"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Vav-Tharad",
+      "nameEn": "Vav-Tharad",
+      "talukas": [
+        {
+          "id": 530,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Bhabhar",
+          "nameEn": "Bhabhar"
+        },
+        {
+          "id": 531,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Deodar",
+          "nameEn": "Deodar"
+        },
+        {
+          "id": 532,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Dharnidhar",
+          "nameEn": "Dharnidhar"
+        },
+        {
+          "id": 534,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Lakhani",
+          "nameEn": "Lakhani"
+        },
+        {
+          "id": 533,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Rah",
+          "nameEn": "Rah"
+        },
+        {
+          "id": 535,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Suigam",
+          "nameEn": "Suigam"
+        },
+        {
+          "id": 536,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Tharad",
+          "nameEn": "Tharad"
+        },
+        {
+          "id": 537,
+          "districtId": 34,
+          "type": "taluka",
+          "name": "Vav",
+          "nameEn": "Vav"
+        }
+      ]
+    }
+  ]
+}

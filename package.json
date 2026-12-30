@@ -1,0 +1,15 @@
+{
+  "name": "question-maker",
+  "version": "1.0.0",
+  "description": "Standalone G3Q OTP Login/Signup, Quiz Runner, and Question File Saver (completely independent from main project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node cli.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Maker — Standalone OTP Auth &amp; Quiz Question Saver</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">QM</div>
+        <div>
+          <h1>Question Maker</h1>
+          <p class="subtitle">Standalone G3Q OTP Login / Sign Up • Quiz Runner • Automatic Question File Saver</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="stat-label">Unique Questions Saved</span>
+          <strong id="stat-questions">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Saved Quiz Files</span>
+          <strong id="stat-sessions">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Accounts</span>
+          <strong id="stat-accounts">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Proxies</span>
+          <strong id="stat-proxies">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="storage-banner" id="storage-banner">
+      <span><strong>Storage Folder:</strong> <code id="path-data-dir">Loading...</code></span>
+      <span><strong>Master Bank:</strong> <code id="path-bank-file">questions_bank.json</code></span>
+      <span><strong>Privacy:</strong> <code id="privacy-banner-status">Fresh Fingerprint + Ephemeral</code></span>
+    </div>
+
+    <main class="main-grid">
+      <!-- LEFT: Auth + Quiz Execution -->
+      <section class="card primary-panel">
+        <div class="stepper" id="stepper">
+          <div class="step-item active" data-step="mobile"><span>1</span> Number</div>
+          <div class="step-item" data-step="otp"><span>2</span> OTP</div>
+          <div class="step-item" data-step="signup"><span>3</span> Sign Up</div>
+          <div class="step-item" data-step="quiz"><span>4</span> Quiz &amp; Save</div>
+        </div>
+
+        <div id="alert-box" class="alert hidden"></div>
+
+        <!-- STEP 1: MOBILE NUMBER -->
+        <div id="view-mobile" class="step-view">
+          <h2>Enter Mobile Number</h2>
+          <p class="muted">Enter a 10-digit mobile number. The system automatically handles Login for existing accounts or Sign Up with proper details for new numbers, then starts the quiz and saves every asked question to file.</p>
+
+          <form id="form-mobile" class="form-stack">
+            <div class="field">
+              <label for="input-mobile">10-Digit Mobile Number</label>
+              <input
+                id="input-mobile"
+                type="tel"
+                inputmode="numeric"
+                placeholder="e.g. 9876543210"
+                maxlength="14"
+                required
+              />
+              <div id="mobile-usage-hint" class="muted small hidden"></div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="select-language">Quiz Language</label>
+                <select id="select-language">
+                  <option value="en">English (en)</option>
+                  <option value="gu">ગુજરાતી (gu)</option>
+                  <option value="hi">हिन्दी (hi)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="select-quiz-mode">Quiz Mode</label>
+                <select id="select-quiz-mode">
+                  <option value="auto">Auto-Run &amp; Save All Questions</option>
+                  <option value="interactive">Interactive Play &amp; Save</option>
+                  <option value="login_only">Just Login &amp; Save Session (No Quiz)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="select-pacing">Auto-Run Pacing</label>
+                <select id="select-pacing">
+                  <option value="fast">Fast Capture (~18s total)</option>
+                  <option value="safe50s">Official Safe Pacing (50.02s)</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="checkbox-label">
+                  <input id="chk-auto-start" type="checkbox" checked />
+                  <span>Automatically start quiz right after Login / Sign Up</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="checkbox-label">
+              <input id="chk-auto-delete" type="checkbox" />
+              <span>Auto-delete G3Q account after saving quiz questions (max 3 deletes per number)</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input id="chk-auto-replay-3x" type="checkbox" />
+              <span>Auto 3x Cycle Loop (Auto Sign Up + Quiz + Auto-Delete + Fresh OTP × 3 automatically)</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input id="chk-save-existing-direct" type="checkbox" />
+              <span>If account already exists, directly save session &amp; skip quiz</span>
+            </label>
+
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary" id="btn-send-otp">
+                Send OTP
+              </button>
+            </div>
+          </form>
+
+          <details class="cookie-login-box" id="cookie-login-box">
+            <summary>Open Existing Account Using Cookie / Token (No OTP Needed)</summary>
+            <div class="form-stack" style="margin-top:10px;">
+              <div class="field">
+                <label for="input-cookie-login">G3Q Cookie String, ggq:v1:session JSON, or Bearer Token</label>
+                <textarea
+                  id="input-cookie-login"
+                  rows="2"
+                  placeholder="Paste token=eyJ...; auth_token=eyJ... OR Bearer eyJ... OR ggq:v1:session JSON"
+                ></textarea>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="input-cookie-mobile">Mobile Number (Optional, for 3-delete tracking)</label>
+                  <input
+                    id="input-cookie-mobile"
+                    type="tel"
+                    inputmode="numeric"
+                    placeholder="Optional 10-digit mobile"
+                    maxlength="14"
+                  />
+                </div>
+                <div class="field checkbox-field">
+                  <button type="button" class="btn btn-secondary" id="btn-cookie-login">
+                    Open Account via Cookie
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- STEP 2: OTP VERIFICATION -->
+        <div id="view-otp" class="step-view hidden">
+          <div class="meta-pills">
+            <span class="pill" id="otp-mobile-pill">Mobile: -</span>
+            <span class="pill" id="otp-case-pill">Checking...</span>
+            <span class="pill pill-info" id="otp-usage-pill">Deletes: 0 / 3</span>
+            <span class="pill pill-info" id="otp-webhook-pill">SMS Webhook: Ready</span>
+          </div>
+          <h2>Verify SMS OTP</h2>
+          <p class="muted">Enter the OTP received on your mobile number (or let your authorized phone SMS Webhook auto-fill it).</p>
+
+          <form id="form-otp" class="form-stack">
+            <div class="field">
+              <label for="input-otp">OTP Code (4–6 digits)</label>
+              <input
+                id="input-otp"
+                type="text"
+                inputmode="numeric"
+                placeholder="Enter OTP e.g. 0824"
+                maxlength="6"
+                required
+              />
+            </div>
+            <label class="checkbox-label">
+              <input id="chk-auto-verify-webhook" type="checkbox" checked />
+              <span>Auto-fill &amp; check last 4 SMS Webhook messages automatically</span>
+            </label>
+            <div id="otp-webhook-candidates" class="meta-pills hidden" style="margin:0;"></div>
+            <div class="actions-row">
+              <button type="submit" class="btn btn-success" id="btn-verify-otp">
+                Verify OTP
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-resend-otp">
+                Resend OTP
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-change-number">
+                Change Number
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 3: NEW ACCOUNT SIGN UP -->
+        <div id="view-signup" class="step-view hidden">
+          <div class="meta-pills">
+            <span class="pill pill-info" id="signup-mobile-pill">Verified Mobile</span>
+            <span class="pill pill-warn">New Number — Complete Sign Up Details</span>
+            <span class="pill pill-info" id="signup-usage-pill">Deletes: 0 / 3</span>
+          </div>
+          <div class="section-mini-head">
+            <h2>Registration Details</h2>
+            <div class="actions-row compact" style="margin-top:0;">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-random-current">
+                Random Current Category
+              </button>
+              <button type="button" class="btn btn-primary btn-xs" id="btn-random-any">
+                Random Any Category
+              </button>
+            </div>
+          </div>
+
+          <div class="random-category-bar">
+            <span class="muted small">Quick random generate:</span>
+            <button type="button" class="btn btn-ghost btn-xs btn-random-role" data-role="citizen">Random Citizen</button>
+            <button type="button" class="btn btn-ghost btn-xs btn-random-role" data-role="college">Random College</button>
+            <button type="button" class="btn btn-ghost btn-xs btn-random-role" data-role="student">Random School</button>
+          </div>
+
+          <div class="role-tabs" id="role-tabs">
+            <button type="button" class="role-tab active" data-role="citizen">Citizen</button>
+            <button type="button" class="role-tab" data-role="college">College Student</button>
+            <button type="button" class="role-tab" data-role="student">School Student</button>
+          </div>
+
+          <form id="form-signup" class="form-stack">
+            <div class="row-2">
+              <div class="field">
+                <label for="signup-fullname">Full Name (Required)</label>
+                <input id="signup-fullname" type="text" placeholder="Full name as per Aadhaar" required />
+              </div>
+              <div class="field" id="field-surname">
+                <label for="signup-surname">Surname (Optional)</label>
+                <input id="signup-surname" type="text" placeholder="Surname" />
+              </div>
+              <div class="field hidden" id="field-grade">
+                <label for="signup-grade">School Standard (Class 9–12)</label>
+                <select id="signup-grade">
+                  <option value="9">Standard 9</option>
+                  <option value="10" selected>Standard 10</option>
+                  <option value="11">Standard 11</option>
+                  <option value="12">Standard 12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="signup-dob">Date of Birth</label>
+                <input id="signup-dob" type="date" value="2002-01-01" required />
+              </div>
+              <div class="field">
+                <label for="signup-gender">Gender</label>
+                <select id="signup-gender">
+                  <option value="MALE">Male</option>
+                  <option value="FEMALE">Female</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="signup-district">District</label>
+                <select id="signup-district" required></select>
+              </div>
+              <div class="field">
+                <label for="signup-taluka">Taluka / Municipal Corporation</label>
+                <select id="signup-taluka" required></select>
+              </div>
+            </div>
+
+            <div id="institute-section" class="institute-box hidden">
+              <div class="section-mini-head">
+                <label for="signup-institute-search" id="institute-label">Select College / School</label>
+                <span class="muted small" id="institute-status">Loading...</span>
+              </div>
+              <input
+                id="signup-institute-search"
+                type="text"
+                placeholder="Type 2+ letters to search all across Gujarat..."
+              />
+              <select id="signup-institute"></select>
+            </div>
+
+            <label class="checkbox-label">
+              <input id="signup-consent" type="checkbox" checked required />
+              <span>I confirm these details are valid and consent to register on G3Q.</span>
+            </label>
+
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary" id="btn-register-submit">
+                Register &amp; Start Quiz
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-signup-cancel">
+                Back / Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 4: QUIZ RUNNER & QUESTION CAPTURE -->
+        <div id="view-quiz" class="step-view hidden">
+          <div class="account-summary" id="active-account-summary"></div>
+
+          <div id="quiz-ready-controls" class="quiz-controls hidden">
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="btn-start-auto-quiz">
+                Auto-Start Quiz &amp; Save All Questions
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-start-interactive-quiz">
+                Play Interactive &amp; Save Questions
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-new-number-from-ready">
+                Use Another Number
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-progress-panel" class="hidden">
+            <div class="progress-header">
+              <div>
+                <h3 id="quiz-title-display">Starting Quiz...</h3>
+                <p class="muted small" id="quiz-status-text">Initializing session...</p>
+              </div>
+              <div class="progress-badge" id="quiz-progress-count">0 / 15</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+            </div>
+            <div class="actions-row compact" id="auto-run-actions">
+              <button type="button" class="btn btn-danger btn-xs" id="btn-cancel-run">
+                Stop Run (Keep Saved Questions)
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Single Question Arena -->
+          <div id="interactive-arena" class="interactive-arena hidden"></div>
+
+          <!-- Completion / Already-Played Summary -->
+          <div id="quiz-summary-card" class="summary-card hidden"></div>
+
+          <!-- Real-Time Captured Questions Stream -->
+          <div id="captured-list-wrap" class="captured-wrap hidden">
+            <div class="section-mini-head">
+              <h3>Questions Asked &amp; Saved in This Quiz</h3>
+              <span class="pill pill-ok" id="saved-file-indicator">Auto-saving to file...</span>
+            </div>
+            <div id="captured-questions-list" class="captured-list"></div>
+          </div>
+        </div>
+
+        <div class="saved-accounts-box" id="saved-accounts-box">
+          <div class="section-mini-head" style="flex-wrap:wrap;">
+            <h3>Logged-In &amp; Signed-Up Accounts (<span id="visible-accounts-count">0</span>)</h3>
+            <div class="actions-row compact" style="margin-top:0;">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-accounts-select-all">Select All</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-accounts-select-none">Deselect All</button>
+              <span class="muted small" id="selected-accounts-count">0 selected</span>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-accounts-export-sessions">Export Sessions</button>
+              <button type="button" class="btn btn-primary btn-xs" id="btn-run-all-parallel">Play Selected Parallel</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-accounts-prune-dead" title="Check saved accounts against G3Q and remove already-deleted ones">Clean Deleted</button>
+              <button type="button" class="btn btn-danger btn-xs" id="btn-accounts-remove-local" title="Remove selected entries from Question Maker list">Remove Selected</button>
+              <button type="button" class="btn btn-success btn-xs hidden" id="btn-accounts-restore" title="Restore the last removed account batch">Undo Remove</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-toggle-vault-mode">Save Across Reloads: OFF</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-refresh-accounts">Refresh</button>
+            </div>
+          </div>
+          <div id="saved-accounts-list" class="accounts-list"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Saved Questions Bank & Session Files -->
+      <section class="card library-panel">
+        <div class="library-header">
+          <div class="tab-switch">
+            <button type="button" class="tab-btn active" data-tab="bank">
+              Saved Questions (<span id="tab-count-questions">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="sessions">
+              Quiz Files (<span id="tab-count-sessions">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="batch">
+              Parallel Queue
+            </button>
+            <button type="button" class="tab-btn" data-tab="firebase">
+              Firebase Auto (<span id="tab-count-firebase">0</span>)
+            </button>
+            <button type="button" class="tab-btn" data-tab="privacy">
+              Proxies &amp; Security (<span id="tab-count-proxies">0</span>)
+            </button>
+          </div>
+          <div class="export-buttons">
+            <a class="btn btn-secondary btn-xs" href="/api/export?format=json" download="questions_bank.json">JSON</a>
+            <a class="btn btn-secondary btn-xs" href="/api/export?format=csv" download="questions_bank.csv">CSV</a>
+            <a class="btn btn-secondary btn-xs" href="/api/export?format=txt" download="questions_bank.txt">TXT</a>
+          </div>
+        </div>
+
+        <!-- TAB: QUESTIONS BANK -->
+        <div id="tab-bank" class="tab-pane">
+          <div class="filter-bar">
+            <input id="filter-search" type="search" placeholder="Search saved questions, answers, departments..." />
+            <select id="filter-type">
+              <option value="all">All Types</option>
+              <option value="single_choice">Single Choice</option>
+              <option value="true_false">True / False</option>
+              <option value="drag_drop">Drag &amp; Drop</option>
+              <option value="drag_into_blanks">Fill Blanks</option>
+              <option value="match_following">Match Following</option>
+            </select>
+            <select id="filter-lang">
+              <option value="all">All Langs</option>
+              <option value="en">EN</option>
+              <option value="gu">GU</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+          <div id="bank-questions-list" class="bank-list"></div>
+        </div>
+
+        <!-- TAB: SAVED SESSION FILES -->
+        <div id="tab-sessions" class="tab-pane hidden">
+          <div id="sessions-list" class="sessions-list"></div>
+        </div>
+
+        <!-- TAB: PROXIES & SECURITY -->
+        <div id="tab-privacy" class="tab-pane hidden">
+          <div class="privacy-box">
+            <h3>Security &amp; Fingerprint Isolation</h3>
+            <div class="form-stack" style="margin-top:8px;">
+              <div class="field">
+                <label for="select-proxy-rotation">Proxy Rotation Mode</label>
+                <select id="select-proxy-rotation">
+                  <option value="every_request">New Proxy Every Request (Recommended)</option>
+                  <option value="per_session">One Proxy Per Quiz / Auth Session</option>
+                </select>
+              </div>
+              <label class="checkbox-label">
+                <input id="chk-strict-proxy" type="checkbox" />
+                <span>Strict Proxy-Only Mode (Block direct IP — never use my real IP if proxies are missing/down)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="chk-ephemeral-mode" type="checkbox" checked />
+                <span>Incognito / Ephemeral Mode (Never save my mobile or personal info to disk; scrub PII from saved files)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="chk-fp-every-req" type="checkbox" />
+                <span>Rotate Synthetic Fingerprint on Every Single API Request (in addition to every flow &amp; every quiz)</span>
+              </label>
+            </div>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-danger btn-xs" id="btn-wipe-accounts">Wipe Any Saved Accounts</button>
+              <button type="button" class="btn btn-danger btn-xs" id="btn-wipe-usage">Wipe Number Usage Counters</button>
+            </div>
+          </div>
+
+          <div class="privacy-box" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Proxies Pool (Encrypted AES-256-GCM at Rest)</h3>
+              <span class="muted small">HTTP, HTTPS, SOCKS5, host:port:user:pass</span>
+            </div>
+            <textarea
+              id="textarea-proxies"
+              rows="5"
+              placeholder="Paste proxies (one per line), e.g.:&#10;http://user:pass@1.2.3.4:8080&#10;socks5://user:pass@5.6.7.8:1080&#10;9.10.11.12:3128:user:pass"
+            ></textarea>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-primary btn-xs" id="btn-save-proxies">Save &amp; Replace Pool</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-add-proxies">Add to Pool</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-test-proxies">Test All Proxies</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-remove-dead-proxies">Remove Dead</button>
+              <button type="button" class="btn btn-danger btn-xs" id="btn-clear-proxies">Clear All</button>
+            </div>
+            <div id="proxies-list" class="proxies-list"></div>
+          </div>
+
+          <div class="privacy-box" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Authorized Own-Device SMS Webhook</h3>
+              <label class="checkbox-label" style="font-size:12px;">
+                <input id="chk-sms-webhook-enabled" type="checkbox" checked />
+                <span>Enabled</span>
+              </label>
+            </div>
+            <p class="muted small">Configure your phone&apos;s SMS forwarder (Tasker / MacroDroid / HTTP Shortcuts) to POST/GET incoming G3Q OTP SMS here for hands-free auto-verify.</p>
+            <div class="form-stack" style="margin-top:8px;">
+              <div class="field">
+                <label for="webhook-url-input">Webhook Push URL</label>
+                <input id="webhook-url-input" type="text" readonly />
+              </div>
+              <div id="webhook-lan-hints" class="muted small"></div>
+              <div class="field">
+                <label for="webhook-secret-input">Webhook Secret (<code>x-qm-webhook-secret</code> header or <code>secret</code> param)</label>
+                <input id="webhook-secret-input" type="text" readonly />
+              </div>
+            </div>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-primary btn-xs" id="btn-copy-webhook-url">Copy URL</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-webhook-secret">Copy Secret</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-webhook-sample">Copy JSON Payload</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-rotate-webhook-secret">Rotate Secret</button>
+              <button type="button" class="btn btn-success btn-xs" id="btn-test-webhook">Test Push</button>
+              <button type="button" class="btn btn-danger btn-xs" id="btn-clear-webhook-inbox">Clear Inbox</button>
+            </div>
+            <div id="webhook-recent-list" class="accounts-list" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: PARALLEL QUEUE & MULTI-ACCOUNT RUNNER -->
+        <div id="tab-batch" class="tab-pane hidden">
+          <div class="privacy-box">
+            <div class="section-mini-head">
+              <h3>Parallel Quiz Runner</h3>
+              <button type="button" class="btn btn-primary btn-xs" id="btn-tab-run-accounts">Run All Logged-In Accounts</button>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="select-batch-concurrency">Parallel Workers</label>
+                <select id="select-batch-concurrency">
+                  <option value="2">2 Parallel</option>
+                  <option value="3" selected>3 Parallel (Recommended)</option>
+                  <option value="5">5 Parallel</option>
+                  <option value="8">8 Parallel</option>
+                  <option value="10">10 Parallel</option>
+                  <option value="15">15 Parallel</option>
+                  <option value="25">25 Parallel</option>
+                  <option value="40">40 Parallel</option>
+                  <option value="50">50 Parallel</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="select-batch-lang">Batch Language</label>
+                <select id="select-batch-lang">
+                  <option value="en">English (en)</option>
+                  <option value="gu">ગુજરાતી (gu)</option>
+                  <option value="hi">हिन्दी (hi)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="select-batch-pacing">Batch Pacing</label>
+                <select id="select-batch-pacing">
+                  <option value="fast">Fast Capture (~18s per quiz)</option>
+                  <option value="safe50s">Official Safe Pacing (50.02s)</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="checkbox-label">
+                  <input id="chk-batch-autodelete" type="checkbox" />
+                  <span>Auto-delete accounts after saving quiz (max 3/number)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-box" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Bulk Import Cookies / Tokens</h3>
+              <span class="muted small">One per line (or <code>mobile|cookie</code>)</span>
+            </div>
+            <textarea
+              id="textarea-bulk-cookies"
+              rows="3"
+              placeholder="token=eyJ...; auth_token=eyJ...&#10;9876543210|Bearer eyJ..."
+            ></textarea>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-bulk-import">Import All to Accounts</button>
+              <button type="button" class="btn btn-primary btn-xs" id="btn-bulk-run">Import &amp; Run Parallel</button>
+            </div>
+          </div>
+
+          <div class="privacy-box" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Multi-Number Batch OTP Queue (Your Numbers)</h3>
+              <span class="muted small">One 10-digit number per line</span>
+            </div>
+            <textarea
+              id="textarea-bulk-mobiles"
+              rows="3"
+              placeholder="9876543210&#10;9123456789"
+            ></textarea>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-bulk-send-otp">Send OTP to All</button>
+              <button type="button" class="btn btn-success btn-xs hidden" id="btn-bulk-verify-all">Verify All Entered OTPs</button>
+            </div>
+            <div id="bulk-otp-rows" class="accounts-list" style="margin-top:8px;"></div>
+          </div>
+
+          <div id="batch-live-panel" class="privacy-box hidden" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Live Batch Progress</h3>
+              <button type="button" class="btn btn-danger btn-xs" id="btn-batch-cancel">Stop Batch</button>
+            </div>
+            <div id="batch-summary-pills" class="meta-pills" style="margin:8px 0;"></div>
+            <div id="batch-items-list" class="accounts-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB: FIREBASE PANEL AUTO-ENGINE -->
+        <div id="tab-firebase" class="tab-pane hidden">
+          <div class="privacy-box">
+            <div class="section-mini-head">
+              <h3>Firebase RTDB Panels</h3>
+              <div class="actions-row compact" style="margin-top:0;">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-rescan">Rescan All</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-clean-dead">Clean Dead</button>
+              </div>
+            </div>
+            <textarea
+              id="textarea-fb-panels"
+              rows="3"
+              placeholder="Paste Firebase RTDB URLs (one per line), e.g.&#10;https://your-panel.firebaseio.com/"
+              style="margin-top:8px;"
+            ></textarea>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-primary btn-xs" id="btn-fb-scan">Add &amp; Scan Panels</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-extract">Extract Devices &amp; Phones</button>
+              <button type="button" class="btn btn-success btn-xs" id="btn-fb-recover-g3q" title="Find devices with previous G3Q OTP SMS so you can re-login removed accounts">Find Prior G3Q Accounts</button>
+              <span class="muted small" id="fb-extracted-summary">0 phones extracted</span>
+            </div>
+            <div id="fb-panels-toolbar" class="actions-row compact" style="margin-top:8px;align-items:center;">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-panels-all">Select All Panels</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-panels-alive">Alive Only</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-panels-invert">Invert</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-panels-clear">Deselect All</button>
+              <span class="muted small" id="fb-panels-selected-count">0 selected</span>
+            </div>
+            <div id="fb-panels-list" class="accounts-list" style="margin-top:8px;"></div>
+            <div id="fb-extracted-toolbar" class="hidden" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+              <div class="actions-row compact" style="margin-top:0;align-items:center;">
+                <input id="input-fb-dev-filter" type="search" placeholder="Filter digits / panel..." style="flex:1;min-width:130px;padding:5px 8px;font-size:12px;" />
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-dev-all">Select All</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-dev-unused">Unused Only</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-dev-online">Online Only</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fb-dev-best">Online + Unused</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-dev-invert">Invert</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-dev-clear">Deselect All</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-dev-copy">Copy Selected</button>
+              </div>
+            </div>
+            <div id="fb-extracted-list" class="accounts-list hidden" style="margin-top:8px;max-height:190px;overflow:auto;"></div>
+          </div>
+
+          <div class="privacy-box" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Parallel Firebase Auto-Engine</h3>
+              <span class="muted small" id="fb-used-count">Used: 0</span>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="input-fb-workers">Parallel Workers (1–50)</label>
+                <input id="input-fb-workers" type="number" min="1" max="50" value="25" />
+              </div>
+              <div class="field">
+                <label for="input-fb-target">Target Success (0 = All)</label>
+                <input id="input-fb-target" type="number" min="0" value="0" />
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="input-fb-timeout">OTP Timeout (sec)</label>
+                <input id="input-fb-timeout" type="number" min="5" max="120" value="30" />
+              </div>
+              <div class="field">
+                <label for="select-fb-role">Auto-Signup Role</label>
+                <select id="select-fb-role">
+                  <option value="citizen">Citizen (Fastest)</option>
+                  <option value="college" selected>College Student</option>
+                  <option value="student">School Student</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="select-fb-quiz-mode">Quiz Mode</label>
+                <select id="select-fb-quiz-mode">
+                  <option value="fast">Fast Capture (~5s)</option>
+                  <option value="safe50s">Official Safe Pacing (50.02s)</option>
+                  <option value="none">Login &amp; Save Session Only (No Quiz)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="select-fb-lang">Language</label>
+                <select id="select-fb-lang">
+                  <option value="en">English (en)</option>
+                  <option value="gu">ગુજરાતી (gu)</option>
+                  <option value="hi">हिन्दी (hi)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="select-fb-cycles">Plays / Cycles per Number</label>
+                <select id="select-fb-cycles">
+                  <option value="1">1x (Play Once)</option>
+                  <option value="3" selected>3x (Play 3 Times + Auto-Delete Loop)</option>
+                  <option value="4">4x (3 Auto-Deletes + Final Keep)</option>
+                </select>
+              </div>
+              <div class="field checkbox-field" style="justify-content:center;gap:6px;">
+                <label class="checkbox-label">
+                  <input id="chk-fb-autodelete" type="checkbox" checked />
+                  <span>Auto-delete after quiz (max 3/number)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="chk-fb-ignore-used" type="checkbox" />
+                  <span>Ignore used history</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="chk-fb-save-existing" type="checkbox" />
+                  <span>If already created, directly save session</span>
+                </label>
+              </div>
+            </div>
+            <div class="actions-row compact">
+              <button type="button" class="btn btn-primary btn-xs" id="btn-fb-start">Start Firebase Auto</button>
+              <button type="button" class="btn btn-success btn-xs" id="btn-fb-login-save">Just Login &amp; Save Sessions</button>
+              <button type="button" class="btn btn-danger btn-xs hidden" id="btn-fb-stop">Stop Engine</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-fb-clear-used">Clear Used</button>
+            </div>
+          </div>
+
+          <div id="fb-live-panel" class="privacy-box hidden" style="margin-top:12px;">
+            <div class="section-mini-head">
+              <h3>Live Firebase Workers</h3>
+              <span class="muted small" id="fb-run-status">idle</span>
+            </div>
+            <div id="fb-stats-pills" class="meta-pills" style="margin:8px 0;"></div>
+            <div id="fb-workers-list" class="fb-workers-grid"></div>
+            <pre id="fb-logs-box" style="margin-top:8px;max-height:180px;overflow:auto;background:#0b1220;color:#cbd5e1;padding:8px;border-radius:6px;font-size:11px;line-height:1.45;"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Account Cookie & Open Modal -->
+  <div id="account-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="account-modal-title">Account Session &amp; Cookie</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-close-account-modal">Close</button>
+      </div>
+      <div id="account-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Session File Preview Modal -->
+  <div id="session-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Session Questions File</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-close-modal">Close</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
